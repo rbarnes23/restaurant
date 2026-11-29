@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900">
+  <header class="bg-yellow-500 text-white p-4">
+    <nav class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Schedule</h1>
+      <ul class="flex space-x-4">
+        <li><a href="/" class="hover:underline">Menu</a></li>
+        <li><a href="/orders" class="hover:underline">Orders</a></li>
+        <li><a href="/schedule" class="hover:underline font-semibold">Schedule</a></li>
+        <li><a href="/maintenance" class="hover:underline">Maintenance</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container mx-auto p-4 space-y-6">
+    <section class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h2 id="weekTitle" class="text-2xl font-semibold">Week</h2>
+        <p id="weekCaption" class="text-sm text-gray-600">Loading the schedule from the restaurant database.</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="prevWeek" type="button" class="bg-white border px-3 py-2 rounded hover:bg-gray-50">Previous week</button>
+        <button id="nextWeek" type="button" class="bg-white border px-3 py-2 rounded hover:bg-gray-50">Next week</button>
+      </div>
+    </section>
+
+    <section id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3"></section>
+    <p id="coverage" class="text-sm text-gray-700"></p>
+    <div id="filters" class="flex flex-wrap gap-2"></div>
+    <p id="error" class="hidden bg-red-50 text-red-800 border border-red-200 rounded p-3"></p>
+
+    <section>
+      <h3 class="text-xl font-semibold mb-2">Posted week</h3>
+      <div id="board" class="overflow-x-auto bg-white rounded shadow"></div>
+    </section>
+
+    <section>
+      <h3 class="text-xl font-semibold mb-2">Hours versus weekly cap</h3>
+      <div id="hours" class="overflow-x-auto bg-white rounded shadow"></div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      <div>
+        <h3 class="text-xl font-semibold mb-2">Open slots</h3>
+        <div id="open" class="overflow-x-auto bg-white rounded shadow"></div>
+      </div>
+      <div>
+        <h3 class="text-xl font-semibold mb-2">Time off this week</h3>
+        <div id="timeOff" class="overflow-x-auto bg-white rounded shadow"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/schedule.js"></script>
+</body>
+</html>
