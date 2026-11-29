@@ -16,6 +16,7 @@ const inventoryRouter = require('./routes/inventory.js');
 const recipesRouter = require('./routes/recipes.js');
 const ingredients = require('./routes/ingredients.js');
 const vendorMaintenance = require('./routes/vendorMaintenance');
+const schedule = require('./routes/schedule');
 const inventory = require('./routes/inventory');
 const cors = require('cors');
 const db = require('./db.js'); // Import PostgreSQL pool for connection check
@@ -44,12 +45,21 @@ app.use('/api/recipes', recipesRouter);
 app.use('/api/ingredients', ingredients);
 app.use('/api/vendor-maintenance', vendorMaintenance);
 app.use('/api/inventory', inventory);
+app.use('/api/schedule', schedule);
 
 // Serve static pages
 app.get('/', (req, res, next) => {
   const filePath = path.join(__dirname, 'public', 'index.html');
   if (!fs.existsSync(filePath)) {
     return next(new Error('index.html not found'));
+  }
+  res.sendFile(filePath);
+});
+
+app.get('/schedule', (req, res, next) => {
+  const filePath = path.join(__dirname, 'public', 'schedule.html');
+  if (!fs.existsSync(filePath)) {
+    return next(new Error('schedule.html not found'));
   }
   res.sendFile(filePath);
 });
